@@ -10,10 +10,6 @@
             Publisher
         </th>
         <th class="col-xs-2 game-desktop-only" style="text-align: center;">
-            Valuable <span class="glyphicon glyphicon-question-sign" data-h-tip="This field is a marker of whether a game is<br/>hard to replace,
-            expensive, or likely used in tournaments."></span>
-        </th>
-        <th class="col-xs-2 game-desktop-only" style="text-align: center;">
             Checked Out @
         </th>
         <th class="col-xs-2 game-desktop-only" style="text-align: center;">
@@ -41,11 +37,6 @@
                 <%= game.by %>
             </td>
             <td class="col-xs-2 game-desktop-only" style="text-align: center;">
-                <% if game.valuable? %>
-                    <span>Yes</span>
-                <% end %>
-            </td>
-            <td class="col-xs-2 game-desktop-only" style="text-align: center;">
                 <% if game.checked_out? %>
                     <%= checked_out_at %>
                 <% end %>
@@ -71,7 +62,6 @@
                     data-barcode="<%= h game.barcode %>"
                     data-title="<%= h game.name %>"
                     data-publisher="<%= h game.by %>"
-                    data-valuable="<%= game.valuable? ? 'Yes' : 'No' %>"
                     data-checked-out="<%= checked_out_at.present? ? h(checked_out_at) : 'No' %>"
                     data-loaned-out="<%= loaned_to.present? ? h(loaned_to) : 'No' %>">
                     Info
@@ -96,8 +86,6 @@
                     <dd id="game-info-name"></dd>
                     <dt>Publisher</dt>
                     <dd id="game-info-publisher"></dd>
-                    <dt>Valuable</dt>
-                    <dd id="game-info-valuable"></dd>
                     <dt>Checked Out</dt>
                     <dd id="game-info-checked-out"></dd>
                     <dt>Loaned Out</dt>
@@ -147,7 +135,6 @@
             $('#game-info-barcode').text(game.barcode);
             $('#game-info-name').text(game.title);
             $('#game-info-publisher').text(game.publisher);
-            $('#game-info-valuable').text(game.valuable);
             $('#game-info-checked-out').text(game.checkedOut);
             $('#game-info-loaned-out').text(game.loanedOut);
         });

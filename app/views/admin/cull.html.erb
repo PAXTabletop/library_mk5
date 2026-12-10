@@ -29,18 +29,10 @@
 </div>
 
 <script>
-    let previousBarcode;
-
     $(document).ready(function(){
         $('#cull-barcode').change(function(){
             const barcode = $(this).val();
-            if (previousBarcode === barcode) {
-                // cull valuable game
-                $.get('/admin/cull', {"barcode": barcode, approve: true}, null, 'script');
-            } else {
-                $.get('/admin/cull', {"barcode": barcode}, null, 'script');
-                previousBarcode = barcode;
-            }
+            $.get('/admin/cull', {"barcode": barcode}, null, 'script');
         });
     });
 </script>

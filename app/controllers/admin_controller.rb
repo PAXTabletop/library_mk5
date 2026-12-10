@@ -37,13 +37,7 @@ class AdminController < ApplicationController
 
   def cull
     @game = Game.get(params[:barcode], [Game::STATUS[:active], Game::STATUS[:stored]]) if params[:barcode]
-    if @game
-      if !params[:approve] && @game.valuable?
-        @valuable = true
-      else
-        @message = @game.cull_game
-      end
-    end
+    @message = @game.cull_game if @game
   end
 
   def cull_missing

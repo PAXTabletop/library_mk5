@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20260822000000) do
+ActiveRecord::Schema.define(version: 20261210000000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -162,7 +162,6 @@ ActiveRecord::Schema.define(version: 20260822000000) do
   create_table "titles", force: true do |t|
     t.string   "title"
     t.integer  "publisher_id"
-    t.boolean  "valuable",     default: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.text     "raw_title"

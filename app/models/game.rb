@@ -64,10 +64,6 @@ class Game < ActiveRecord::Base
     self.title ? self.title.publisher.name : "Publisher(Title: #{self.title_id}) Not Found"
   end
 
-  def valuable?
-    self.title ? self.title.valuable : false
-  end
-
   def checked_out?
     self.checkouts.where(event: Event.current, closed: false).size > 0
   end
@@ -95,7 +91,7 @@ class Game < ActiveRecord::Base
     where("status = ? and games.updated_at::date between (?::date - '2 day'::interval) and (?::date + '2 day'::interval)", Game::STATUS[:culled], event.start_date, event.end_date).includes(:title, title: :publisher).order('titles.title asc')
   end
 
-  def self.search(searchText, valuable, checked, loaned, group)
+  def self.search(searchText, checked, loaned, group)
     search = searchText.gsub(/tag:([^\s]{1,})[\s]?/i, '').strip if searchText
 
     result = self
@@ -109,9 +105,6 @@ class Game < ActiveRecord::Base
 
     result = result.includes(title: :publisher)
 
-    if valuable
-      result = result.where(title: Title.where(valuable: true))
-    end
     if checked
       result = result.includes(:checkouts).references(:checkouts).merge(Checkout.where(closed: false, event: Event.current))
     end
@@ -163,8 +156,7 @@ class Game < ActiveRecord::Base
     {
       name: self.name,
       publisher: self.by,
-      barcode: self.barcode,
-      valuable: self.valuable?
+      barcode: self.barcode
     }
   end
 
@@ -183,12 +175,6 @@ class Game < ActiveRecord::Base
       params[:title] = title
       params.delete(:publisher)
 
-      if !title.valuable && params[:valuable]
-        title.update(valuable: true)
-      end
-
-      params.delete(:valuable)
-
       game.update(params)
     end
 
@@ -204,36 +190,36 @@ class Game < ActiveRecord::Base
   end
 
   def self.copies_as_csv
-    csv = ["Title,Publisher,Barcode,Valuable"]
+    csv = ["Title,Publisher,Barcode"]
     games = where(status: Game::STATUS[:active])
               .joins(:title, title: [:publisher])
-              .select("titles.title as name, publishers.name as publisher, games.barcode, titles.valuable")
+              .select("titles.title as name, publishers.name as publisher, games.barcode")
               .order('titles.title').map do |db_row|
-      "\"#{db_row[:name]}\",\"#{db_row[:publisher]}\",#{db_row[:barcode]},#{db_row[:valuable]}"
+      "\"#{db_row[:name]}\",\"#{db_row[:publisher]}\",#{db_row[:barcode]}"
     end
 
     csv.concat(games).join("\n")
   end
 
   def self.storage_copies_as_csv
-    csv = ["Title,Publisher,Barcode,Valuable"]
+    csv = ["Title,Publisher,Barcode"]
     games = where(status: Game::STATUS[:stored])
               .joins(:title, title: [:publisher])
-              .select("titles.title as name, publishers.name as publisher, games.barcode, titles.valuable")
+              .select("titles.title as name, publishers.name as publisher, games.barcode")
               .order('titles.title').map do |db_row|
-      "\"#{db_row[:name]}\",\"#{db_row[:publisher]}\",#{db_row[:barcode]},#{db_row[:valuable]}"
+      "\"#{db_row[:name]}\",\"#{db_row[:publisher]}\",#{db_row[:barcode]}"
     end
 
     csv.concat(games).join("\n")
   end
 
   def self.total_copies_as_csv
-    csv = ["Title,Publisher,Barcode,Valuable,Storage"]
+    csv = ["Title,Publisher,Barcode,Storage"]
     games = where(status: [Game::STATUS[:stored], Game::STATUS[:active]])
               .joins(:title, title: [:publisher])
-              .select("titles.title as name, publishers.name as publisher, games.barcode, titles.valuable, case when games.status = 2 then TRUE else FALSE end as status")
+              .select("titles.title as name, publishers.name as publisher, games.barcode, case when games.status = 2 then TRUE else FALSE end as status")
               .order('titles.title').map do |db_row|
-      "\"#{db_row[:name]}\",\"#{db_row[:publisher]}\",#{db_row[:barcode]},#{db_row[:valuable]},#{db_row[:status]}"
+      "\"#{db_row[:name]}\",\"#{db_row[:publisher]}\",#{db_row[:barcode]},#{db_row[:status]}"
     end
 
     csv.concat(games).join("\n")

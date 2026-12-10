@@ -43,47 +43,45 @@ class Title < ActiveRecord::Base
   end
 
   def self.titles_as_csv
-    csv = ['Title,Publisher,Valuable,Count,IDnum']
+    csv = ['Title,Publisher,Count,IDnum']
     titles = joins(:games, :publisher)
                .where(games: { status: Game::STATUS[:active] })
-               .select("titles.title, publishers.name as name, titles.valuable, games.id, titles.id")
-               .group('titles.title', 'publishers.name', :valuable, 'titles.id')
+               .select("titles.title, publishers.name as name, games.id, titles.id")
+               .group('titles.title', 'publishers.name', 'titles.id')
                .count('games.id')
                .sort{ |a, b| a.first.first.downcase <=> b.first.first.downcase }
                .map do |title_map|
       title = title_map.first.first
       pub = title_map.first.second
-      likely = title_map.first.third
-      idnum = title_map.first.fourth
+      idnum = title_map.first.third
       copies = title_map.second
-      "\"#{title}\",\"#{pub}\",#{likely},#{copies},#{idnum}"
+      "\"#{title}\",\"#{pub}\",#{copies},#{idnum}"
     end
 
     csv.concat(titles).join("\n")
   end
 
   def self.storage_titles_as_csv
-    csv = ['Title,Publisher,Valuable,Count,IDnum']
+    csv = ['Title,Publisher,Count,IDnum']
     titles = joins(:games, :publisher)
                .where(games: { status: Game::STATUS[:stored] })
-               .select("titles.title, publishers.name as name, titles.valuable, games.id, titles.id")
-               .group('titles.title', 'publishers.name', :valuable, 'titles.id')
+               .select("titles.title, publishers.name as name, games.id, titles.id")
+               .group('titles.title', 'publishers.name', 'titles.id')
                .count('games.id')
                .sort{ |a, b| a.first.first.downcase <=> b.first.first.downcase }
                .map do |title_map|
       title = title_map.first.first
       pub = title_map.first.second
-      likely = title_map.first.third
-      idnum = title_map.first.fourth
+      idnum = title_map.first.third
       copies = title_map.second
-      "\"#{title}\",\"#{pub}\",#{likely},#{copies},#{idnum}"
+      "\"#{title}\",\"#{pub}\",#{copies},#{idnum}"
     end
 
     csv.concat(titles).join("\n")
   end
 
   def self.total_titles_as_csv
-    csv = ['Title,Publisher(s),Valuable,Travel Count,Storage Count,IDnum(s)']
+    csv = ['Title,Publisher(s),Travel Count,Storage Count,IDnum(s)']
 
     games = Game.where(status: [Game::STATUS[:active], Game::STATUS[:stored]])
                 .includes(title: :publisher)
@@ -98,9 +96,8 @@ class Title < ActiveRecord::Base
       publishers = grouped_games.map { |game| game.title.publisher.name }.uniq.sort_by { |name| normalized.call(name) }
       travel_count = grouped_games.count { |game| game.status == Game::STATUS[:active] }
       stored_count = grouped_games.count { |game| game.status == Game::STATUS[:stored] }
-      valuable = grouped_games.any? { |game| game.title.valuable }
       title_ids = grouped_games.map(&:title_id).uniq.sort
-      [normalized.call(title.title), "\"#{title.title}\",\"#{publishers.join(', ')}\",#{valuable},#{travel_count},#{stored_count},\"#{title_ids.join(', ')}\""]
+      [normalized.call(title.title), "\"#{title.title}\",\"#{publishers.join(', ')}\",#{travel_count},#{stored_count},\"#{title_ids.join(', ')}\""]
     end
     .sort_by { |title_data| title_data.first(2) }
     .map(&:last)
