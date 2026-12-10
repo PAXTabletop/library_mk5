@@ -1,0 +1,56 @@
+<% content_for :title, 'Recently Deleted Office Supplies' %>
+
+<%= render 'admin/breadcrumb', page: 'Recently Deleted', parent_label: 'Office Supplies', parent_path: office_supplies_path %>
+
+<div class="row">
+    <div class="col-xs-12 text-right">
+        <%= link_to 'Back', office_supplies_path, class: 'btn btn-default', role: 'button' %>
+    </div>
+</div>
+
+<div class="row"><br/></div>
+
+<div id="recently-deleted-table">
+    <table class="table table-striped">
+        <tr>
+            <th class="col-xs-4">
+                Item
+            </th>
+            <th class="col-xs-2">
+                Quantity
+            </th>
+            <th class="col-xs-4">
+                Notes
+            </th>
+            <th class="col-xs-2"></th>
+        </tr>
+        <% @office_supplies.each do |office_supply| %>
+            <tr class="display-office-supply-row" data-office-supply-id="<%= office_supply.id %>">
+                <td class="col-xs-4">
+                    <%= office_supply.item %>
+                </td>
+                <td class="col-xs-2">
+                    <%= office_supply.quantity %>
+                </td>
+                <td class="col-xs-4">
+                    <%= office_supply.notes %>
+                </td>
+                <td class="col-xs-2 text-right">
+                    <input type="button" class="btn btn-default restore-office-supply-btn" value="Restore" />
+                </td>
+            </tr>
+        <% end %>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('#recently-deleted-table').delegate('.restore-office-supply-btn', 'click', function(){
+            $.ajax({
+                url: '/admin/office_supplies/restore/' + $(this).parents('tr').data('office-supply-id'),
+                method: 'put',
+                dataType: 'script'
+            });
+        });
+    });
+</script>

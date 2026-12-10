@@ -1,0 +1,8 @@
+var originalRow = $('tr[data-office-supply-id="<%= @office_supply.id %>"]'),
+    html = '<%= escape_javascript(render 'form') %>';
+
+if(originalRow.length > 0){
+    originalRow.replaceWith(html);
+}else{
+    $('#office-supplies-table').find('tr').first().after(html);
+}

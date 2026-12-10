@@ -66,15 +66,15 @@ Rails.application.routes.draw do
   put '/admin/publishers/:id', to: 'publishers#update'
   get '/admin/publishers/cancel', to: 'publishers#cancel'
 
-  get '/tournament', to: 'admin#tournament_games'
-  post '/admin/tournament', to: 'tournament_games#create'
-  get '/admin/tournament/edit', to: 'tournament_games#edit'
-  put '/admin/tournament/:id', to: 'tournament_games#update'
-  get '/admin/tournament/cancel', to: 'tournament_games#cancel'
-  delete '/admin/tournament/:id', to: 'tournament_games#delete'
+  get '/office_supplies', to: 'admin#office_supplies'
+  post '/admin/office_supplies', to: 'office_supplies#create'
+  get '/admin/office_supplies/edit', to: 'office_supplies#edit'
+  put '/admin/office_supplies/:id', to: 'office_supplies#update'
+  get '/admin/office_supplies/cancel', to: 'office_supplies#cancel'
+  delete '/admin/office_supplies/:id', to: 'office_supplies#delete'
 
-  get '/tournament/recently_deleted', to: 'tournament_games#recently_deleted'
-  put '/admin/tournament/restore/:id', to: 'tournament_games#restore'
+  get '/office_supplies/recently_deleted', to: 'office_supplies#recently_deleted'
+  put '/admin/office_supplies/restore/:id', to: 'office_supplies#restore'
 
   get '/about', to: 'admin#about'
 

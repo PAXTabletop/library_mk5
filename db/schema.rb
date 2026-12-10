@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20261210000000) do
+ActiveRecord::Schema.define(version: 20261210000001) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -123,6 +123,15 @@ ActiveRecord::Schema.define(version: 20261210000000) do
     t.text    "description"
   end
 
+  create_table "office_supplies", force: true do |t|
+    t.text     "item"
+    t.integer  "quantity",   default: 0
+    t.text     "notes"
+    t.boolean  "deleted",    default: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
   create_table "publishers", force: true do |t|
     t.string   "name"
     t.datetime "created_at"
@@ -170,16 +179,6 @@ ActiveRecord::Schema.define(version: 20261210000000) do
   end
 
   add_index "titles", ["publisher_id"], name: "index_titles_on_publisher_id", using: :btree
-
-  create_table "tournament_games", force: true do |t|
-    t.text     "title"
-    t.integer  "quantity",   default: 0
-    t.boolean  "expansion",  default: false
-    t.text     "notes"
-    t.boolean  "deleted",    default: false
-    t.datetime "created_at"
-    t.datetime "updated_at"
-  end
 
   create_table "users", force: true do |t|
     t.string   "user_name"

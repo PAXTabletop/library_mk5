@@ -1,0 +1,18 @@
+<table class="table table-striped">
+    <tr>
+        <th class="col-xs-4">
+            Item
+        </th>
+        <th class="col-xs-2">
+            Quantity
+        </th>
+        <th class="col-xs-4">
+            Notes
+        </th>
+        <th class="col-xs-2"></th>
+    </tr>
+    <% @office_supplies.each do |office_supply| %>
+        <%= render partial: 'office_supplies/office_supply', locals: { office_supply: office_supply } %>
+    <% end %>
+</table>
+<%= will_paginate @office_supplies, params: { controller: 'admin', action: 'office_supplies' } %>

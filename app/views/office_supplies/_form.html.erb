@@ -1,0 +1,19 @@
+<tr class="edit-office-supply-row" data-office-supply-id="<%= @office_supply.id %>">
+    <td class="col-xs-4">
+        <input type="text" class="form-control" name="item" placeholder="Item name" value="<%= @office_supply.item %>" />
+    </td>
+    <td class="col-xs-2">
+        <input type="number" class="form-control" name="quantity" placeholder="Quantity" value="<%= @office_supply.quantity %>" />
+    </td>
+    <td class="col-xs-4">
+        <input type="text" class="form-control" name="notes" value="<%= @office_supply.notes %>" />
+    </td>
+    <td class="col-xs-2 text-right">
+        <input type="button" class="btn btn-default cancel-office-supply-btn" value="Cancel" />
+        <% if @office_supply.new_record? %>
+            <input type="button" class="btn btn-primary new-office-supply-btn" value="Add" />
+        <% else %>
+            <input type="button" class="btn btn-primary save-office-supply-btn" value="Save" />
+        <% end %>
+    </td>
+</tr>

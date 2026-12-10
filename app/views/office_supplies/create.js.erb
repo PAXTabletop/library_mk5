@@ -1,0 +1,2 @@
+$('[data-office-supply-id=""]').replaceWith('<%= escape_javascript(render partial: 'office_supply', locals: { office_supply: @office_supply }) %>');
+$('#office-supplies-table').html('<%= escape_javascript(render 'office_supplies/table') %>');

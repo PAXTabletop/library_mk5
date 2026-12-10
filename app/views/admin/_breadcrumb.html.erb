@@ -1,5 +1,8 @@
 <ol class="breadcrumb">
     <li><%= link_to 'Home', root_path %></li>
     <li><%= link_to 'Admin', admin_path %></li>
+    <% if local_assigns[:parent_path] %>
+        <li><%= link_to parent_label, parent_path %></li>
+    <% end %>
     <li class="active"><%= page %></li>
 </ol>

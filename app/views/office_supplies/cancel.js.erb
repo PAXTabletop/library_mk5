@@ -1,0 +1,5 @@
+var html = '';
+<% unless @office_supply.new_record? %>
+    html = '<%= escape_javascript(render partial: 'office_supply', locals: { office_supply: @office_supply }) %>';
+<% end %>
+$('[data-office-supply-id="<%= @office_supply.id %>"]').replaceWith(html);

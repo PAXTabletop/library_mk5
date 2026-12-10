@@ -1,0 +1,2 @@
+$('[data-office-supply-id="<%= @office_supply_id %>"]').remove();
+$('#office-supplies-table').html('<%= escape_javascript(render 'office_supplies/table') %>');

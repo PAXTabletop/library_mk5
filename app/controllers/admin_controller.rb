@@ -101,8 +101,8 @@ class AdminController < ApplicationController
     render json: :nothing
   end
 
-  def tournament_games
-    @tournament_games = TournamentGame.active.order(title: :asc).paginate(per_page: 10, page: params[:page])
+  def office_supplies
+    @office_supplies = OfficeSupply.active.order(item: :asc).paginate(per_page: 10, page: params[:page])
   end
 
   def titles

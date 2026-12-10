@@ -1,0 +1,56 @@
+<% content_for :title, 'Office Supplies' %>
+
+<%= render 'admin/breadcrumb', page: 'Office Supplies' %>
+
+<div class="row">
+    <div class="col-xs-2">
+        <input type="button" class="btn btn-primary" id="add-office-supply-btn" value="Add Office Supply" />
+    </div>
+    <div class="col-xs-10 text-right">
+        <%= link_to 'Recently Deleted', office_supplies_recently_deleted_path, class: 'btn btn-default', role: 'button' %>
+    </div>
+</div>
+
+<div class="row"><br/></div>
+
+<div id="office-supplies-table">
+    <%= render 'office_supplies/table' %>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('#add-office-supply-btn').click(function(){
+            if($('#office-supplies-table').find('tr[data-office-supply-id=""]').length <= 0){
+                $.get('/admin/office_supplies/edit', null, null, 'script');
+            }
+        });
+
+        $('#office-supplies-table').delegate('.edit-office-supply-btn', 'click', function(){
+            $.get('/admin/office_supplies/edit', { id: $(this).parents('tr').data('office-supply-id') }, null, 'script');
+        }).delegate('.cancel-office-supply-btn', 'click', function(){
+            $.get('/admin/office_supplies/cancel', { id: $(this).parents('tr').data('office-supply-id') }, null, 'script');
+        }).delegate('.save-office-supply-btn', 'click', function(){
+            var row = $(this).parents('tr'),
+                data = row.find('input,select').serializeArray();
+            $.ajax({
+                url: '/admin/office_supplies/' + row.data('office-supply-id'),
+                data: data,
+                method: 'put',
+                dataType: 'script'
+            });
+        }).delegate('.new-office-supply-btn', 'click', function(){
+            $.ajax({
+                url: '/admin/office_supplies',
+                data: $(this).parents('tr').find('input,select').serializeArray(),
+                method: 'post',
+                dataType: 'script'
+            });
+        }).delegate('.delete-office-supply-btn', 'click', function(){
+            $.ajax({
+                url: '/admin/office_supplies/' + $(this).parents('tr').data('office-supply-id'),
+                method: 'delete',
+                dataType: 'script'
+            });
+        });
+    });
+</script>
