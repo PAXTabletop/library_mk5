@@ -7,7 +7,7 @@
         <input type="button" class="btn btn-primary" id="add-group-btn" value="Add Group" />
     </div>
     <div class="col-xs-6 text-right">
-        <a href="<%= groups_deleted_path %>">Restore a Group</a>
+        <%= link_to 'Restore Groups', groups_deleted_path, class: 'btn btn-default', role: 'button' %>
     </div>
 </div>
 

@@ -1,0 +1,18 @@
+<% if @stored_games.any? %>
+    <table class="table table-striped">
+        <tr>
+            <th class="col-xs-3">Barcode</th>
+            <th class="col-xs-4">Title</th>
+            <th class="col-xs-5">Publisher</th>
+        </tr>
+        <% @stored_games.each do |game| %>
+            <tr>
+                <td class="col-xs-3"><%= game.barcode %></td>
+                <td class="col-xs-4"><%= game.name %></td>
+                <td class="col-xs-5"><%= game.by %></td>
+            </tr>
+        <% end %>
+    </table>
+<% else %>
+    <p style="text-align: center;">There are no games in cold storage.</p>
+<% end %>

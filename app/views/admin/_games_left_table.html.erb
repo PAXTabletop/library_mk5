@@ -1,7 +1,11 @@
 <p style="text-align: center;">
     <%= @games_left[:games_count] %> games left to scan.
 </p>
-<% if @games_left[:games_left].size > 0 %>
+<% if @games_left[:games_count] > Game::ST_LIMIT_COUNT && !@show_all_games %>
+    <p style="text-align: center;">
+        <button type="button" class="btn btn-default" id="show-all-games">Show all remaining games</button>
+    </p>
+<% elsif @games_left[:games_left].size > 0 %>
     <table class="table table-striped">
         <tr>
             <th class="col-xs-3">Barcode</th>
@@ -22,8 +26,4 @@
             </tr>
         <% end %>
     </table>
-<% else %>
-    <p style="text-align: center;">
-        A list of games will appear when there are fewer than <%= Game::ST_LIMIT_COUNT %> games remaining.
-    </p>
 <% end %>

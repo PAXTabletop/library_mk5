@@ -1,3 +1,9 @@
-$('#game-display').hide().html('<%= escape_javascript(render 'game') %>').slideDown(250);
+<% if params[:barcode].present? %>
+    $('#game-display').hide().html('<%= escape_javascript(render 'game') %>').slideDown(250);
+    $('#s-barcode').val('');
+<% end %>
 $('#storage-count').html('<%= @stored_games_count %>');
-$('#s-barcode').val('');
+<% if @show_stored_games %>
+    $('#show-stored-games').hide();
+    $('#stored-games-list').html('<%= escape_javascript(render 'stored_games') %>');
+<% end %>

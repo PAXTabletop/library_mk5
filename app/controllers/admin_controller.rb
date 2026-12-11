@@ -6,27 +6,35 @@ class AdminController < ApplicationController
   end
 
   def setup
+    @show_all_games = params[:show_all] == 'true'
     respond_to do |format|
       format.js {
+        game = Game.get(params[:barcode], [Game::STATUS[:active], Game::STATUS[:stored]]) if params[:barcode]
+        already_scanned = game && Setup.exists?(game: game, event: Event.current)
         @game = Setup.add_game(params[:barcode]) if params[:barcode]
-        @message = 'Checked in game for setup:'
-        @games_left = Game.remaining_from('setups')
+        @scan_status = @game ? (already_scanned ? :warning : :success) : :error
+        @message = already_scanned ? 'Already scanned for setup:' : 'Checked in game for setup:'
+        @games_left = Game.remaining_from('setups', @show_all_games)
       }
       format.html {
-        @games_left = Game.remaining_from('setups')
+        @games_left = Game.remaining_from('setups', @show_all_games)
       }
     end
   end
 
   def teardown
+    @show_all_games = params[:show_all] == 'true'
     respond_to do |format|
       format.js {
+        game = Game.get(params[:barcode], [Game::STATUS[:active], Game::STATUS[:stored]]) if params[:barcode]
+        already_scanned = game && Teardown.exists?(game: game, event: Event.current)
         @game = Teardown.add_game(params[:barcode]) if params[:barcode]
-        @message = 'Checked in game for teardown:'
-        @games_left = Game.remaining_from('teardowns')
+        @scan_status = @game ? (already_scanned ? :warning : :success) : :error
+        @message = already_scanned ? 'Already scanned for teardown:' : 'Checked in game for teardown:'
+        @games_left = Game.remaining_from('teardowns', @show_all_games)
       }
       format.html {
-        @games_left = Game.remaining_from('teardowns')
+        @games_left = Game.remaining_from('teardowns', @show_all_games)
       }
     end
   end
@@ -67,11 +75,20 @@ class AdminController < ApplicationController
   end
 
   def storage
+    @show_stored_games = params[:show_stored_games] == 'true'
+    if @show_stored_games
+      @stored_games = Game.stored.joins(title: :publisher)
+                          .includes(title: :publisher)
+                          .order('lower(titles.title), games.barcode')
+    end
+
     respond_to do |format|
       format.js {
         @game = Game.get(params[:barcode], [Game::STATUS[:active], Game::STATUS[:stored]]) if params[:barcode]
-        result = @game.toggle_storage_status if @game
+        already_stored = @game && @game.stored?
+        result = @game.add_to_storage if @game
         @message = result[:message] if result
+        @scan_status = @game ? (already_stored ? :warning : :success) : :error
         @stored_games_count = Game.stored.count
       }
       format.html {

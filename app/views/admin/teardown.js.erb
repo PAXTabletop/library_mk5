@@ -1,3 +1,5 @@
-$('#game-display').hide().html('<%= escape_javascript(render 'game') %>').slideDown(250);
+<% if params[:barcode].present? %>
+    $('#game-display').hide().html('<%= escape_javascript(render 'game') %>').slideDown(250);
+    $('#teardown-barcode').val('');
+<% end %>
 $('#games-left-table').html('<%= escape_javascript(render 'games_left_table') %>');
-$('#teardown-barcode').val('');

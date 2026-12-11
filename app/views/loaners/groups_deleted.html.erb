@@ -1,10 +1,10 @@
-<% content_for :title, 'Restore Loaners Group' %>
+<% content_for :title, 'Restore Loaners Groups' %>
+
+<%= render 'admin/breadcrumb', page: 'Restore Groups', parent_label: 'Loaners', parent_path: loaners_path %>
 
 <div class="row">
-    <div class="col-xs-12">
-        <%= link_to 'Loaner Groups', loaners_path %>
-        &gt;
-        Restore a Group
+    <div class="col-xs-12 text-right">
+        <%= link_to 'Back', loaners_path, class: 'btn btn-default', role: 'button' %>
     </div>
 </div>
 

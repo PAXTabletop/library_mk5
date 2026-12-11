@@ -24,22 +24,33 @@
 </div>
 
 <div class="row">
-    <div class="col-xs-hidden col-sm-2"></div>
-    <div id="games-left-table" class="col-xs-12 col-sm-8">
+    <div class="col-xs-hidden col-sm-1"></div>
+    <div id="games-left-table" class="col-xs-12 col-sm-10">
         <%= render 'games_left_table' %>
     </div>
-    <div class="col-xs-hidden col-sm-2"></div>
+    <div class="col-xs-hidden col-sm-1"></div>
 </div>
 
 <script>
     $(document).ready(function(){
+        var showAllGames = <%= @show_all_games ? 'true' : 'false' %>;
+
         $('#setup-barcode').change(function(){
-            $.get('/admin/setup', $(this).serialize(), null, 'script');
+            var params = $(this).serialize();
+            if (showAllGames) {
+                params += '&show_all=true';
+            }
+            $.get('/admin/setup', params, null, 'script');
         }).blur(function(){
             // set focus to occur 10 ms later because blur event does not complete yet
             setTimeout(function() {
                 $('#setup-barcode').focus();
             }, 0);
         }).focus();
+
+        $('#show-all-games').click(function(){
+            showAllGames = true;
+            $.get('/admin/setup', { show_all: true }, null, 'script');
+        });
     });
 </script>

@@ -4,7 +4,7 @@
 
 <div class="row">
     <div class="col-xs-12" style="text-align: center;">
-        <p>This will add or remove a game to cold storage. They will not show up in other parts of the system, but are not fully culled.</p>
+        <p>This will add a game to cold storage. They will not show up in other parts of the system, but are not fully culled.</p>
     </div>
 </div>
 
@@ -27,21 +27,45 @@
     <div class="col-xs-2"></div>
     <div class="col-xs-8">
         <p style="text-align: center;">
-            <span id="storage-count"><%= @stored_games_count %></span> games in storage.
+            <span id="storage-count"><%= @stored_games_count %></span> games in cold storage.
         </p>
+        <% unless @show_stored_games %>
+            <p style="text-align: center;">
+                <button type="button" class="btn btn-default" id="show-stored-games">Show games in cold storage</button>
+            </p>
+        <% end %>
     </div>
     <div class="col-xs-2"></div>
 </div>
 
+<div class="row">
+    <div class="col-xs-hidden col-sm-1"></div>
+    <div id="stored-games-list" class="col-xs-12 col-sm-10">
+        <%= render 'stored_games' if @show_stored_games %>
+    </div>
+    <div class="col-xs-hidden col-sm-1"></div>
+</div>
+
 <script>
     $(document).ready(function(){
+        var showStoredGames = <%= @show_stored_games ? 'true' : 'false' %>;
+
         $('#s-barcode').change(function(){
-            $.get('/admin/storage', $(this).serialize(), null, 'script');
+            var params = $(this).serialize();
+            if (showStoredGames) {
+                params += '&show_stored_games=true';
+            }
+            $.get('/admin/storage', params, null, 'script');
         }).blur(function(){
             // set focus to occur 10 ms later because blur event does not complete yet
             setTimeout(function() {
                 $('#s-barcode').focus();
             }, 0);
         }).focus();
+
+        $('#show-stored-games').click(function(){
+            showStoredGames = true;
+            $.get('/admin/storage', { show_stored_games: true }, null, 'script');
+        });
     });
 </script>

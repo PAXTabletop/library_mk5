@@ -137,7 +137,7 @@ class Game < ActiveRecord::Base
       self.update!(status: Game::STATUS[:active])
       return {
         error: false,
-        message: "#{name} successfully removed from storage!",
+        message: "#{name} successfully removed from cold storage!",
         removed: true
       }
     end
@@ -148,7 +148,28 @@ class Game < ActiveRecord::Base
 
     return {
       error: false,
-      message: "#{name} successfully stored!"
+      message: "#{name} successfully added to cold storage!"
+    }
+  end
+
+  def add_to_storage
+    if self.stored?
+      return {
+        error: false,
+        message: "#{name} is already in cold storage!"
+      }
+    end
+
+    if self.checked_out?
+      self.open_checkout.return
+    end
+
+    Teardown.add_game(self.barcode)
+    self.update!(status: Game::STATUS[:stored])
+
+    {
+      error: false,
+      message: "#{name} successfully added to cold storage!"
     }
   end
 
@@ -246,10 +267,10 @@ class Game < ActiveRecord::Base
     ).first['games_left'].to_i
   end
 
-  def self.remaining_from(table)
+  def self.remaining_from(table, show_all = false)
     games_count = count_remaining_from(table)
     games_left = []
-    if games_count <= ST_LIMIT_COUNT
+    if games_count <= ST_LIMIT_COUNT || show_all
       games_left = connection.execute(sql_remaining_from(table)).to_a
     end
 

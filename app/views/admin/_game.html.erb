@@ -1,5 +1,5 @@
 <% if @game %>
-    <div class="row alert alert-success">
+    <div class="row alert <%= @scan_status == :warning ? 'alert-warning' : 'alert-success' %>">
         <div class="col-xs-6" style="text-align: center; font-size: 20px;">
             <p>
                 <%= @message || "#{@game.name} successfully logged!" %>
