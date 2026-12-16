@@ -32,14 +32,18 @@ class GamesController < ApplicationController
           errors: game.errors.messages
         }
     else
+      @game = game
+      @message = "#{game.name} successfully added!"
       render json: {
-          game: game.info
+          game: game.info,
+          display: render_to_string(partial: 'admin/game', formats: [:html])
         }
     end
   end
 
   def display
     @message = params[:message]
+    @scan_status = :warning if params[:existing_game] == 'true'
     @game = Game.get(params[:barcode])
   end
 

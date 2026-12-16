@@ -1,5 +1,18 @@
 class TitlesController < ApplicationController
 
+  def publishers
+    title = params[:title].to_s
+    publishers = if title.strip.empty?
+      []
+    else
+      Publisher.joins(:titles)
+               .where('lower(titles.title) = lower(?)', Game.format(title))
+               .where.not(name: [nil, ''])
+               .distinct.pluck(:name).sort
+    end
+    render json: publishers
+  end
+
   def edit
     @title = Title.find(params[:id]) if params[:id]
   end

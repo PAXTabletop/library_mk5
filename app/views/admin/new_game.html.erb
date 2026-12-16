@@ -13,11 +13,43 @@
 
 <div class="row">
     <div class="col-xs-hidden col-sm-2"></div>
-    <div class="col-xs-12 col-sm-8 glyphicon-custom-left">
-        <input type="text" id="new-g-barcode" class="form-control" placeholder="Scan GAME's barcode to add to library." autofocus />
-        <span class="glyphicon glyphicon-tower form-control-feedback"></span>
+    <div class="col-xs-12 col-sm-8">
+        <div id="new-game-scanner">
+            <div class="new-game-barcode-field glyphicon-custom-left">
+                <input type="text" id="new-g-barcode" class="form-control" placeholder="Scan GAME's barcode to add to library." autofocus />
+                <span class="glyphicon glyphicon-qrcode form-control-feedback"></span>
+            </div>
+            <button type="button" class="btn btn-default" id="g-form-cancel" aria-label="Cancel new game" style="display:none;">X</button>
+        </div>
     </div>
     <div class="col-xs-hidden col-sm-2"></div>
+</div>
+
+<div class="row" id="g-form" style="display:none;">
+    <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+        <div class="form-group has-feedback glyphicon-custom-left">
+            <label class="sr-only" for="g-title">Title</label>
+            <input type="text" id="g-title" class="form-control" name="title" placeholder="Title" />
+            <span class="glyphicon glyphicon-tower form-control-feedback"></span>
+            <span class="glyphicon glyphicon-remove form-control-feedback" style="display:none;"></span>
+        </div>
+        <div class="form-group has-feedback glyphicon-custom-left">
+            <label class="sr-only" for="g-publisher">Publisher</label>
+            <input type="text" id="g-publisher" class="form-control" name="publisher" placeholder="Publisher" />
+            <span class="glyphicon glyphicon-print form-control-feedback"></span>
+            <span class="glyphicon glyphicon-remove form-control-feedback" style="display:none;"></span>
+        </div>
+        <div class="game-form-footer">
+            <p id="g-publisher-suggestions-label">Suggested Publisher(s):</p>
+            <div id="g-publisher-suggestions" class="form-group" aria-live="polite">
+                <div class="list-group" role="group" aria-labelledby="g-publisher-suggestions-label">none</div>
+            </div>
+            <div class="game-form-actions text-right">
+                <button type="button" class="btn btn-success" id="g-form-repeat" style="display:none;">Repeat</button>
+                <button type="button" class="btn btn-primary" id="g-form-save">Save</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="row"><br /></div>
@@ -26,38 +58,4 @@
     <div class="col-xs-1 col-sm-2"></div>
         <div id="g-name" class="col-xs-10 col-sm-8"></div>
     <div class="col-xs-1 col-sm-2"></div>
-</div>
-
-<div class="modal fade" id="g-form" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4>New Game</h4>
-            </div>
-            <div class="modal-body">
-                <div class="container-fluid">
-                    <div class="row form-group">
-                        <div class="col-xs-2"></div>
-                        <div class="col-xs-8">
-                            <input type="text" class="form-control" name="title" placeholder="Game Title" autocomplete="off" />
-                            <span class="glyphicon glyphicon-remove form-control-feedback" style="display:none;"></span>
-                        </div>
-                        <div class="col-xs-2"></div>
-                    </div>
-                    <div class="row form-group">
-                        <div class="col-xs-2"></div>
-                        <div class="col-xs-8">
-                            <input type="text" class="form-control" name="publisher" placeholder="Game Publisher" />
-                            <span class="glyphicon glyphicon-remove form-control-feedback" style="display:none;"></span>
-                        </div>
-                        <div class="col-xs-2"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-default" id="g-form-cancel">Cancel</button>
-                <button class="btn btn-primary" id="g-form-save">Save and Continue</button>
-            </div>
-        </div>
-    </div>
 </div>

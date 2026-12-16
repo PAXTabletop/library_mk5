@@ -24,3 +24,74 @@
 .tab-btn.active .report-tab-copy {
     display: block;
 }
+
+#new-game-scanner {
+    display: flex;
+    margin-bottom: 15px;
+
+    .new-game-barcode-field {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .form-control-feedback {
+        left: 0;
+    }
+
+    #g-form-cancel {
+        margin-left: 15px;
+    }
+}
+
+#g-form .glyphicon-custom-left {
+    .form-control-feedback {
+        left: 0;
+    }
+
+    .glyphicon-remove {
+        left: auto;
+        right: 0;
+    }
+
+}
+
+#g-form .game-form-footer {
+    display: flex;
+    align-items: baseline;
+
+    #g-publisher-suggestions-label {
+        margin: 0 5px 0 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    #g-publisher-suggestions {
+        flex: 1;
+        min-width: 0;
+        margin-bottom: 0;
+        padding-right: 15px;
+        overflow-wrap: break-word;
+
+        .list-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 5px;
+            margin-bottom: 0;
+        }
+
+        .btn {
+            max-width: 100%;
+            white-space: normal;
+        }
+    }
+
+    .game-form-actions {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}

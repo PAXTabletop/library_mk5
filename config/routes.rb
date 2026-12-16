@@ -57,6 +57,7 @@ Rails.application.routes.draw do
   get '/admin/events/cancel', to: 'events#cancel'
 
   get '/titles', to: 'admin#titles'
+  get '/titles/publishers', to: 'titles#publishers'
   get '/admin/titles/edit', to: 'titles#edit'
   put '/admin/titles/:id', to: 'titles#update'
   get '/admin/titles/cancel', to: 'titles#cancel'
