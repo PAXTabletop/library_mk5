@@ -135,7 +135,7 @@ header[data-event="east"] {
         color: #CE1D24;
     }
 }
-header[data-event="south"] {
+header[data-event="south"], header[data-event="unplugged-houston"] {
     background-color: #CC5500;
     #logo {
         color: #CC5500;
@@ -159,7 +159,7 @@ header[data-event="setup"] {
         color: #0D0D0D;
     }
 }
-header[data-event="unplugged"] {
+header[data-event="unplugged-philly"] {
     background-color: #91479a;
     #logo {
         color: #91479a;
@@ -172,7 +172,8 @@ footer[data-event="prime"], footer[data-event="west"], .btn-default[data-event="
 footer[data-event="east"], .btn-default[data-event="east"]  {
     background-color: #CE1D24;
 }
-footer[data-event="south"], .btn-default[data-event="south"] {
+footer[data-event="south"], .btn-default[data-event="south"],
+footer[data-event="unplugged-houston"], .btn-default[data-event="unplugged-houston"] {
     background-color: #CC5500;
 }
 footer[data-event="aus"], .btn-default[data-event="aus"]  {
@@ -184,7 +185,7 @@ footer[data-event="dev"], .btn-default[data-event="dev"]  {
 footer[data-event="setup"], .btn-default[data-event="setup"]  {
     background-color: #0D0D0D;
 }
-footer[data-event="unplugged"], .btn-default[data-event="unplugged"]  {
+footer[data-event="unplugged-philly"], .btn-default[data-event="unplugged-philly"]  {
     background-color: #91479a;
 }
 path[data-event="prime"], path[data-event="west"] {
@@ -193,7 +194,7 @@ path[data-event="prime"], path[data-event="west"] {
 path[data-event="east"] {
     fill: #CE1D24;
 }
-path[data-event="south"] {
+path[data-event="south"], path[data-event="unplugged-houston"] {
     fill: #CC5500;
 }
 path[data-event="aus"] {
@@ -205,7 +206,7 @@ path[data-event="dev"] {
 path[data-event="setup"] {
     fill: #0D0D0D;
 }
-path[data-event="unplugged"] {
+path[data-event="unplugged-philly"] {
     fill: #91479a;
 }
 #notification-bin {

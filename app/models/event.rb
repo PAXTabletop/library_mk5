@@ -33,8 +33,10 @@ class Event < ActiveRecord::Base
         'aus'
       when /dev/i
         'dev'
+      when /unplugged.*houston/i
+        'unplugged-houston'
       when /unplugged/i
-        'unplugged'
+        'unplugged-philly'
       else
         self.name
     end

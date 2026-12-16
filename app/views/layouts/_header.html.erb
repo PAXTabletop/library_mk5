@@ -4,7 +4,7 @@
         <div class="col-xs-10">
             <div id="tabletop-tag" class="pax-tag"></div>
             <div id="logo">
-                <%= @current_event.short_name.upcase %>
+                <%= @current_event.short_name.tr('-', ' ').upcase %>
             </div>
         </div>
         <div class="col-xs-1"></div>
