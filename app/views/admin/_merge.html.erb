@@ -1,0 +1,22 @@
+<div class="merge-controls form-group" data-resource="<%= resource %>" style="display: none;">
+    <div class="merge-success alert alert-success" role="status" style="display: none;"></div>
+    <div class="merge-editor">
+        <div class="merge-selection" aria-live="polite">
+            <div class="merge-item">
+                <strong class="merge-left"></strong>
+                <div class="merge-left-status"></div>
+            </div>
+            <button type="button" class="btn btn-default merge-direction" aria-label="Reverse merge direction" title="Reverse merge direction">
+                <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+            </button>
+            <div class="merge-item">
+                <strong class="merge-right">Choose another <%= resource.singularize %> below</strong>
+                <div class="merge-right-status"></div>
+            </div>
+            <div class="merge-actions">
+                <button type="button" class="btn btn-primary merge-selected" disabled>Merge Now</button>
+                <button type="button" class="btn btn-default merge-clear" aria-label="Cancel merge" title="Cancel merge">X</button>
+            </div>
+        </div>
+    </div>
+</div>

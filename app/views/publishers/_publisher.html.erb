@@ -6,6 +6,8 @@
         <%= publisher.active_titles.size %>
     </td>
     <td class="col-xs-2">
-        <input type="button" class="btn btn-default edit-publisher-btn" style="width: 100%;" value="Edit" />
+        <input type="button" class="btn btn-default edit-publisher-btn" value="Edit" />
+        <button type="button" class="btn btn-default merge-entry" value="<%= publisher.id %>"
+                data-label="<%= publisher.name %> (ID <%= publisher.id %>)">Merge</button>
     </td>
 </tr>

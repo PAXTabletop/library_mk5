@@ -59,11 +59,13 @@ Rails.application.routes.draw do
   get '/titles', to: 'admin#titles'
   get '/titles/publishers', to: 'titles#publishers'
   get '/admin/titles/edit', to: 'titles#edit'
+  post '/admin/titles/merge', to: 'titles#merge'
   put '/admin/titles/:id', to: 'titles#update'
   get '/admin/titles/cancel', to: 'titles#cancel'
 
   get '/publishers', to: 'admin#publishers'
   get '/admin/publishers/edit', to: 'publishers#edit'
+  post '/admin/publishers/merge', to: 'publishers#merge'
   put '/admin/publishers/:id', to: 'publishers#update'
   get '/admin/publishers/cancel', to: 'publishers#cancel'
 

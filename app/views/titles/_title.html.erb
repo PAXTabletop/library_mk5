@@ -9,6 +9,8 @@
         <%= title.games.active.size %>
     </td>
     <td class="col-xs-2">
-        <input type="button" class="btn btn-default edit-title-btn" style="width: 100%;" value="Edit" />
+        <input type="button" class="btn btn-default edit-title-btn" value="Edit" />
+        <button type="button" class="btn btn-default merge-entry" value="<%= title.id %>"
+                data-label="<%= title.title %> - <%= title.publisher.name %> (ID <%= title.id %>)">Merge</button>
     </td>
 </tr>

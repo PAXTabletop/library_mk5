@@ -120,8 +120,6 @@ class Event < ActiveRecord::Base
   end
 
   def recent_event_summary
-    where_clause = Event.four_events_ago ? "where e.id >= (#{Event.four_events_ago.id})" : ''
-
     Event.connection.execute(
       <<-SQL
         select
@@ -129,13 +127,12 @@ class Event < ActiveRecord::Base
           ,e.name as event
           ,coalesce(e.attendee_count, count(distinct c.attendee_id)) as attendees
           ,count(distinct c.id) as checkouts
-          ,round(count(distinct c.id)::numeric / coalesce(e.attendee_count, count(distinct c.attendee_id))::numeric, 5) as avg_co_per_attendee
+          ,round(count(distinct c.id)::numeric / nullif(coalesce(e.attendee_count, count(distinct c.attendee_id)), 0)::numeric, 5) as avg_co_per_attendee
         from events e
-        inner join checkouts c on c.event_id = e.id
-        #{where_clause}
+        left join checkouts c on c.event_id = e.id
+        where e.id in (select id from events where id <= #{self.id.to_i} order by id desc limit 5)
         group by 1
         order by 1 desc
-        limit 5
       SQL
     )
   end

@@ -25,7 +25,7 @@
                 <%= s_row['date'] %>
             </td>
             <td class="col-xs-2">
-                <%= s_row['time'] %>
+                <%= DateTime.strptime(s_row['time'], '%H:%M:%S').strftime('%-I %p') %>
             </td>
             <td class="col-xs-2">
                 <%= s_row['checkouts'] %>

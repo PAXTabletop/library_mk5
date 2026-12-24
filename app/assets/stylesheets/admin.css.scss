@@ -25,6 +25,30 @@
     display: block;
 }
 
+.merge-selection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .merge-item {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .merge-direction {
+        flex-shrink: 0;
+    }
+
+    .merge-actions {
+        display: flex;
+        flex-shrink: 0;
+        gap: 4px;
+        margin-left: auto;
+        white-space: nowrap;
+    }
+}
+
 #new-game-scanner {
     display: flex;
     margin-bottom: 15px;

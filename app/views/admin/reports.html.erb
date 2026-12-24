@@ -128,7 +128,8 @@
             handle = window.open();
         }
         $.get(url, function(data){
-            var csv = 'data:attachment/csv;base64,' + btoa(unescape(encodeURIComponent(data.csv)));
+            // Excel needs a UTF-8 byte order mark to recognize non-ASCII characters.
+            var csv = 'data:text/csv;charset=utf-8;base64,' + btoa(unescape(encodeURIComponent('\uFEFF' + data.csv)));
             if(typeof anchor.download === 'string'){
                 anchor.download = fileName;
                 anchor.href = csv;
