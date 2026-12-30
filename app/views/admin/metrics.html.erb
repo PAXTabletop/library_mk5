@@ -34,13 +34,13 @@
         <li class="col-xs-4 tab-btn tab-2-btn" style="cursor: pointer;">
             <a>
                 Checkouts by Title
-                <input type="button" class="btn btn-primary report-tab-copy" data-tab-id="tab-2" value="Copy" />
+                <input type="button" class="btn btn-primary report-tab-copy" data-tab-id="tab-2" value="Copy" disabled />
             </a>
         </li>
         <li class="col-xs-4 tab-btn tab-3-btn" style="cursor: pointer;">
             <a>
                 Checkouts by Publisher
-                <input type="button" class="btn btn-primary report-tab-copy" data-tab-id="tab-3" value="Copy" />
+                <input type="button" class="btn btn-primary report-tab-copy" data-tab-id="tab-3" value="Copy" disabled />
             </a>
         </li>
     </ul>
@@ -50,26 +50,46 @@
     <%= render 'admin/metrics/event_checkout_summary' %>
 </div>
 
-<div class="row tab tab-2" style="display: none;">
-    <%= render 'admin/metrics/checkouts_by_title' %>
+<div class="row tab tab-2" style="display: none;" data-url="<%= metrics_tab_path(event: @event, tab: 'checkouts_by_title') %>" aria-live="polite">
+    <p>Open this tab to load checkouts by title.</p>
 </div>
 
-<div class="row tab tab-3" style="display: none;">
-    <%= render 'admin/metrics/checkouts_by_publisher' %>
+<div class="row tab tab-3" style="display: none;" data-url="<%= metrics_tab_path(event: @event, tab: 'checkouts_by_publisher') %>" aria-live="polite">
+    <p>Open this tab to load checkouts by publisher.</p>
 </div>
 
 <script>
-    function setTab(tabClass, ele){
-        $('.row.tab.active').removeClass('active').hide();
-        $('.row.tab.' + tabClass).addClass('active').show();
-        $('.tab-btns').find('.active').removeClass('active');
-        ele.addClass('active');
-    }
-
     $(document).ready(function(){
+        function loadTab(tab){
+            if(!tab.data('url') || tab.data('loaded') || tab.data('loading')){
+                return;
+            }
+
+            tab.data('loading', true).attr('aria-busy', 'true').html('<p>Loading...</p>');
+            $.ajax({ url: tab.data('url'), dataType: 'html' }).done(function(html){
+                tab.html(html).data('loaded', true);
+                $('.report-tab-copy[data-tab-id="' + (tab.hasClass('tab-2') ? 'tab-2' : 'tab-3') + '"]').prop('disabled', false);
+            }).fail(function(){
+                tab.html('<p class="text-danger">Unable to load this report. Please try again.</p><button type="button" class="btn btn-default metrics-tab-retry">Retry</button>');
+            }).always(function(){
+                tab.data('loading', false).attr('aria-busy', 'false');
+            });
+        }
+
+        function setTab(tabClass, ele){
+            $('.row.tab.active').removeClass('active').hide();
+            var tab = $('.row.tab.' + tabClass).addClass('active').show();
+            $('.tab-btns').find('.active').removeClass('active');
+            ele.addClass('active');
+            loadTab(tab);
+        }
+
         $('.tab-1-btn').click(function(){ setTab('tab-1', $(this)); });
         $('.tab-2-btn').click(function(){ setTab('tab-2', $(this)); });
         $('.tab-3-btn').click(function(){ setTab('tab-3', $(this)); });
+        $('.row.tab').on('click', '.metrics-tab-retry', function(){
+            loadTab($(this).closest('.row.tab'));
+        });
         $('.tab-btn .report-tab-copy').click(function(e){
             var copyBtn = $(this),
                 tabId = copyBtn.data('tab-id'),

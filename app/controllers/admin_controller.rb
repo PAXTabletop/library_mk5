@@ -62,6 +62,15 @@ class AdminController < ApplicationController
     @event = Event.find(params[:event]) if params[:event] # && params[:event].is_a?(Integer)
   end
 
+  def metrics_tab
+    unless %w(checkouts_by_title checkouts_by_publisher).include?(params[:tab])
+      raise ActionController::RoutingError, 'Unknown metrics tab'
+    end
+
+    @event = Event.find(params[:event])
+    render partial: "admin/metrics/#{params[:tab]}"
+  end
+
   def suggestions
     @event = Event.find(params[:event]) if params[:event] # && params[:event].is_a?(Integer)
   end

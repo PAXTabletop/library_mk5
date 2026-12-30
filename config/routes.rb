@@ -42,6 +42,7 @@ Rails.application.routes.draw do
   get '/admin/cull_missing', to: 'admin#cull_missing', as: :cull_missing
   get '/admin/new_game', to: 'admin#new_game', as: :new_game
   get '/admin/metrics/:event', to: 'admin#metrics', as: :metrics
+  get '/admin/metrics/:event/tabs/:tab', to: 'admin#metrics_tab', as: :metrics_tab
   get '/admin/purge', to: 'admin#purge', as: :purge
   get '/admin/missing', to: 'admin#missing', as: :missing
   get '/admin/storage', to: 'admin#storage', as: :storage

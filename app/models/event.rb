@@ -147,8 +147,8 @@ class Event < ActiveRecord::Base
           ,count(distinct case when s.event_id = #{self.id} then g.id end) as games_at_setup
           ,count(distinct case when t.event_id = #{self.id} then g.id end) as games_at_teardown
         from games g
-        left join setups s on s.game_id = g.id
-        left join teardowns t on t.game_id = g.id
+        left join setups s on s.game_id = g.id and s.event_id = #{self.id}
+        left join teardowns t on t.game_id = g.id and t.event_id = #{self.id}
       SQL
     )
   end
@@ -205,54 +205,40 @@ class Event < ActiveRecord::Base
   def event_checkout_summary
     Event.connection.execute(
       <<-SQL
-        select
-          coalesce(c.date, r.date) as date
-          ,coalesce(c.time, r.time) as time
-          ,c.checkouts
-          ,r.returns
-          ,case
-            when coalesce(co.checkouts, 0) - coalesce(rt.returns, 0) != 0
-            then coalesce(co.checkouts, 0) - coalesce(rt.returns, 0) end as outstanding_checkouts
-        from
-          (
+        with activity as (
           select
-            to_char((c.check_out_time + '#{self.utc_offset} hours'::interval), 'YYYY-mm-DD') as date
-            ,to_char((c.check_out_time + '#{self.utc_offset} hours'::interval), 'HH24:00:00') as time
+            date_trunc('hour', check_out_time + '#{self.utc_offset} hours'::interval) as hour
             ,count(*) as checkouts
-          from checkouts c
-          where event_id = #{self.id} and ((c.check_out_time + '#{self.utc_offset} hours'::interval)::date between '#{self.start_date}' and '#{self.end_date}')
-          group by 1,2
-          ) c
-        full join
-          (
+            ,0::bigint as returns
+          from checkouts
+          where event_id = #{self.id} and check_out_time is not null
+          group by 1
+          union all
           select
-            to_char((c.return_time + '#{self.utc_offset} hours'::interval), 'YYYY-mm-DD') as date
-            ,to_char((c.return_time + '#{self.utc_offset} hours'::interval), 'HH24:00:00') as time
+            date_trunc('hour', return_time + '#{self.utc_offset} hours'::interval) as hour
+            ,0::bigint as checkouts
             ,count(*) as returns
-          from checkouts c
-          where event_id = #{self.id} and ((c.return_time + '#{self.utc_offset} hours'::interval)::date between '#{self.start_date}' and '#{self.end_date}')
-          group by 1,2
-          ) r
-          on c.date = r.date
-          and c.time = r.time
-        left join
-          (
-          select to_char(ts.datetime, 'YYYY-mm-DD') as date,to_char(ts.datetime, 'HH24:00:00') as time, count(*) as checkouts
-          from checkouts c
-          left join (SELECT distinct generate_series('#{self.start_date}'::timestamp, ('#{self.end_date}'::date + '1 day'::interval)::timestamp, interval '1 hour') as datetime) AS ts
-            on ts.datetime >= to_char((c.check_out_time + '#{self.utc_offset} hours'::interval), 'YYYY-mm-DD HH24:00:00')::timestamp
-          where c.event_id = #{self.id}
-          group by 1,2
-          ) co on co.date = coalesce(c.date, r.date) and co.time = coalesce(c.time, r.time)
-        left join
-          (
-          select to_char(ts.datetime, 'YYYY-mm-DD') as date,to_char(ts.datetime, 'HH24:00:00') as time, count(*) as returns
-          from checkouts c
-          left join (SELECT distinct generate_series('#{self.start_date}'::timestamp, ('#{self.end_date}'::date + '1 day'::interval)::timestamp, interval '1 hour') as datetime) AS ts
-            on ts.datetime >= to_char((c.return_time + '#{self.utc_offset} hours'::interval), 'YYYY-mm-DD HH24:00:00')::timestamp
-          where c.event_id = #{self.id}
-          group by 1,2
-          ) rt on rt.date = coalesce(c.date, r.date) and rt.time = coalesce(c.time, r.time)
+          from checkouts
+          where event_id = #{self.id} and return_time is not null
+          group by 1
+        ), hourly as (
+          select hour, sum(checkouts) as checkouts, sum(returns) as returns
+          from activity
+          group by hour
+        ), totals as (
+          select
+            hour, checkouts, returns
+            ,sum(checkouts - returns) over (order by hour rows unbounded preceding) as outstanding_checkouts
+          from hourly
+        )
+        select
+          to_char(hour, 'YYYY-mm-DD') as date
+          ,to_char(hour, 'HH24:00:00') as time
+          ,nullif(checkouts, 0) as checkouts
+          ,nullif(returns, 0) as returns
+          ,nullif(outstanding_checkouts, 0) as outstanding_checkouts
+        from totals
+        where hour::date between '#{self.start_date}' and '#{self.end_date}'
         order by 1,2
       SQL
     )
